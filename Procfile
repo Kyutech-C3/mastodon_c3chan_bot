@@ -1,1 +1,1 @@
-clock python main.py
+clock uv run main.py
