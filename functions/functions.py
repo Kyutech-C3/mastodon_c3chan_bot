@@ -328,6 +328,8 @@ def buzz_toot(client: Mastodon):
     toot_text = "先月のバズったトゥートTOP5発表！\n\n"
     for i in range(5):
         toot = top_five_id[i]
-        username = toot['username'][0:10]
+        username = toot['username']
+        if len(username) > 10:
+            username = username[0:10] + "…"
         toot_text += f"{i+1}. {username} 「{toot['content']}」\n{base_url}/@{toot['user_id']}/{toot['id']}\n"
     client.toot(toot_text)
