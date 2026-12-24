@@ -321,8 +321,9 @@ def buzz_toot(client: Mastodon):
             "content": content,
             "point": boost_count * 2 + favorite_count
         })
+        top_five_id = sorted(top_five_id, key=lambda x: x['point'], reverse=True)
         if len(top_five_id) > 5:
-            top_five_id = sorted(top_five_id, key=lambda x: x['point'], reverse=True)[:5]
+            top_five_id = top_five_id[:5]
 
     toot_text = "先月のバズったトゥートTOP5発表！\n\n"
     for i in range(5):
